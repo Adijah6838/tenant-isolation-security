@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: tenant-postgres
+    environment:
+      POSTGRES_USER: tenantuser
+      POSTGRES_PASSWORD: tenantpass
+      POSTGRES_DB: tenantdb
+    ports:
+      - "5435:5432"
+    volumes:
+      - tenant_pgdata:/var/lib/postgresql/data
+  redis:
+    image: redis:7
+    container_name: tenant-redis
+    ports:
+      - "6381:6379"
+volumes:
+  tenant_pgdata:
